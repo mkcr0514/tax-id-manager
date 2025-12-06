@@ -468,28 +468,8 @@
                 if (searchResult) {
                     handleClearAll();
                     setSearchTaxId(num);
-                    setTimeout(() => {
-                        const inputElement = document.querySelector('input[readonly]');
-                        if (inputElement) {
-                            const elementPosition = inputElement.getBoundingClientRect().top + window.scrollY;
-                            const offsetPosition = elementPosition - 80;
-                            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-                        }
-                    }, 100);
                 } else if (searchTaxId.length < 8) {
-                    const isFirstDigit = searchTaxId.length === 0;
                     setSearchTaxId(searchTaxId + num);
-                    
-                    if (isFirstDigit) {
-                        setTimeout(() => {
-                            const inputElement = document.querySelector('input[readonly]');
-                            if (inputElement) {
-                                const elementPosition = inputElement.getBoundingClientRect().top + window.scrollY;
-                                const offsetPosition = elementPosition - 80;
-                                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-                            }
-                        }, 100);
-                    }
                 }
             };
 
